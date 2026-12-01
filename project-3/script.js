@@ -4,33 +4,49 @@ document.addEventListener("DOMContentLoaded", () => {
       text: "I still turn to your side of the bed when something funny happens.",
       category: "The little things",
       signature: "someone, somewhere",
+      date: "03.02",
     },
     {
       text: "Not you, exactly. Just the version of me that felt safe enough to fall asleep on your chest.",
       category: "The feeling",
       signature: "a little less alone",
+      date: "07.18",
     },
     {
       text: "I never told you that I took the long way home, just to have five more minutes with you.",
       category: "Left unsaid",
       signature: "still taking the long way",
+      date: "11.09",
     },
     {
       text: "There are songs I have not learned how to listen to without you.",
       category: "The little things",
       signature: "listening, anyway",
+      date: "01.27",
     },
     {
       text: "I miss having a person to tell absolutely nothing to.",
       category: "The feeling",
       signature: "somewhere between then and now",
+      date: "09.14",
     },
     {
       text: "I hope you know that being loved by you changed something in me. Even if we could not stay.",
       category: "Left unsaid",
       signature: "with tenderness",
+      date: "05.30",
     },
   ];
+
+  const CATEGORY_TITLES = {
+    "The little things": "lost a partner",
+    "The feeling": "touch deprived",
+    "Left unsaid": "broke up with someone",
+  };
+
+  function formatDate(d) {
+    return `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+  }
 
   const STORAGE_KEY = "after-us-thoughts";
 
@@ -45,9 +61,10 @@ document.addEventListener("DOMContentLoaded", () => {
   let personal = loadPersonal();
   let category = "All feelings";
 
-  // ---------- Distance slider ----------
+  // ---------- Distance driven by scroll ----------
+  // Hands are almost touching at the very top of the page, and drift
+  // apart as the visitor scrolls down.
 
-  const distanceInput = document.getElementById("distance");
   const handLeft = document.getElementById("hand-left");
   const handRight = document.getElementById("hand-right");
 
@@ -57,9 +74,18 @@ document.addEventListener("DOMContentLoaded", () => {
     handRight.style.transform = `translateX(${distance * 0.72}px)`;
   }
 
-  if (distanceInput) {
-    applyDistance(distanceInput.value);
-    distanceInput.addEventListener("input", (e) => applyDistance(e.target.value));
+  const MIN_DISTANCE = 0;
+  const MAX_DISTANCE = 260;
+  const SCROLL_RANGE = 500;
+
+  function applyDistanceFromScroll() {
+    const t = Math.min(Math.max(window.scrollY / SCROLL_RANGE, 0), 1);
+    applyDistance(MIN_DISTANCE + t * (MAX_DISTANCE - MIN_DISTANCE));
+  }
+
+  if (handLeft && handRight) {
+    applyDistanceFromScroll();
+    window.addEventListener("scroll", applyDistanceFromScroll, { passive: true });
   }
 
   // ---------- Memory wall ----------
@@ -72,17 +98,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderMemories() {
+    if (!memoryGrid) return;
     const all = [...personal, ...memories];
     const visible = all.filter((m) => category === "All feelings" || m.category === category);
 
     memoryGrid.innerHTML = visible
       .map((memory, i) => {
         const index = String(i + 1).padStart(2, "0");
+        const title = CATEGORY_TITLES[memory.category] || "a quiet ache";
         return `
           <article class="memory-card" data-index="${i}">
+            <div class="memory-card-title-row">
+              <span class="memory-card-title">${title}</span>
+              <span class="memory-card-date">${memory.date || ""}</span>
+            </div>
             <div class="memory-card-head">
               <span>${memory.category}</span>
-              <span>${index}</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span>NO. ${index}</span>
             </div>
             <p class="memory-card-text">${memory.text}</p>
             <div class="memory-card-foot">
@@ -97,27 +130,29 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
-  memoryGrid.addEventListener("click", (e) => {
-    const btn = e.target.closest(".heart-btn");
-    if (!btn) return;
-    const held = btn.classList.toggle("held");
-    btn.setAttribute("aria-pressed", String(held));
-    btn.setAttribute("aria-label", held ? "Release this thought" : "I feel this too");
+  if (memoryGrid) {
+    memoryGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".heart-btn");
+      if (!btn) return;
+      const held = btn.classList.toggle("held");
+      btn.setAttribute("aria-pressed", String(held));
+      btn.setAttribute("aria-label", held ? "Release this thought" : "I feel this too");
 
-    const card = btn.closest(".memory-card");
-    let note = card.querySelector(".held-note");
-    if (held) {
-      if (!note) {
-        note = document.createElement("p");
-        note.className = "held-note";
-        note.setAttribute("role", "status");
-        note.textContent = "You're not alone in this feeling.";
-        card.appendChild(note);
+      const card = btn.closest(".memory-card");
+      let note = card.querySelector(".held-note");
+      if (held) {
+        if (!note) {
+          note = document.createElement("p");
+          note.className = "held-note";
+          note.setAttribute("role", "status");
+          note.textContent = "You're not alone in this feeling.";
+          card.appendChild(note);
+        }
+      } else if (note) {
+        note.remove();
       }
-    } else if (note) {
-      note.remove();
-    }
-  });
+    });
+  }
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -133,36 +168,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   renderMemories();
 
-  // ---------- Leave-a-thought flow ----------
+  // ---------- Write your note: a plain page, pick a feeling, post it ----------
 
-  const stepPanels = document.querySelectorAll(".step-panel");
-  const progressSteps = document.querySelectorAll(".progress-step");
   const categoryOptions = document.querySelectorAll("#category-options .category-option");
   const thoughtInput = document.getElementById("thought");
-  const charCount = document.getElementById("char-count");
-  const toWriteBtn = document.getElementById("to-write");
-  const backToFeelBtn = document.getElementById("back-to-feel");
-  const toReviewBtn = document.getElementById("to-review");
-  const keepWritingBtn = document.getElementById("keep-writing");
-  const submitBtn = document.getElementById("submit-thought");
-  const leaveAnotherBtn = document.getElementById("leave-another");
-  const reviewCategory = document.getElementById("review-category");
-  const reviewText = document.getElementById("review-text");
+  const deleteThoughtBtn = document.getElementById("delete-thought");
+  const postThoughtBtn = document.getElementById("post-thought");
   const saveNotice = document.getElementById("save-notice");
 
   let thoughtCategory = "Left unsaid";
-
-  function goToStep(step) {
-    stepPanels.forEach((panel) => {
-      panel.classList.toggle("hidden", panel.dataset.stepPanel !== String(step));
-    });
-    progressSteps.forEach((li, i) => {
-      li.classList.toggle("current", i === step);
-    });
-    if (step === 1 && thoughtInput) {
-      thoughtInput.focus();
-    }
-  }
 
   categoryOptions.forEach((opt) => {
     opt.addEventListener("click", () => {
@@ -178,49 +192,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  if (toWriteBtn) toWriteBtn.addEventListener("click", () => goToStep(1));
-  if (backToFeelBtn) backToFeelBtn.addEventListener("click", () => goToStep(0));
-
-  if (thoughtInput) {
+  if (thoughtInput && postThoughtBtn) {
     thoughtInput.addEventListener("input", () => {
-      charCount.textContent = String(thoughtInput.value.length);
-      toReviewBtn.disabled = thoughtInput.value.trim().length === 0;
+      postThoughtBtn.disabled = thoughtInput.value.trim().length === 0;
     });
   }
 
-  if (toReviewBtn) {
-    toReviewBtn.addEventListener("click", () => {
-      if (!thoughtInput.value.trim()) return;
-      reviewCategory.textContent = thoughtCategory;
-      reviewText.textContent = thoughtInput.value.trim();
-      goToStep(2);
+  if (deleteThoughtBtn && thoughtInput) {
+    deleteThoughtBtn.addEventListener("click", () => {
+      thoughtInput.value = "";
+      if (postThoughtBtn) postThoughtBtn.disabled = true;
+      if (saveNotice) saveNotice.textContent = "";
+      thoughtInput.focus();
     });
   }
 
-  if (keepWritingBtn) keepWritingBtn.addEventListener("click", () => goToStep(1));
-
-  if (submitBtn) {
-    submitBtn.addEventListener("click", () => {
+  if (postThoughtBtn && thoughtInput) {
+    postThoughtBtn.addEventListener("click", () => {
       const text = thoughtInput.value.trim();
       if (!text) return;
 
       const next = [
-        { text, category: thoughtCategory, signature: "a thought you left here" },
+        { text, category: thoughtCategory, signature: "a thought you left here", date: formatDate(new Date()) },
         ...personal,
       ];
       personal = next;
 
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-        saveNotice.textContent = "Your words have a place here. Saved privately on this device.";
+        if (saveNotice) {
+          saveNotice.textContent = "anonymous";
+        }
       } catch {
-        saveNotice.textContent =
-          "Your words have a place here for this visit. Device storage is unavailable.";
+        if (saveNotice) {
+          saveNotice.textContent =
+            "Your words have a place here for this visit. Device storage is unavailable.";
+        }
       }
 
       thoughtInput.value = "";
-      charCount.textContent = "0";
-      toReviewBtn.disabled = true;
+      postThoughtBtn.disabled = true;
 
       category = "All feelings";
       filterButtons.forEach((b) => {
@@ -229,15 +240,6 @@ document.addEventListener("DOMContentLoaded", () => {
         b.setAttribute("aria-selected", String(active));
       });
       renderMemories();
-
-      goToStep(3);
-    });
-  }
-
-  if (leaveAnotherBtn) {
-    leaveAnotherBtn.addEventListener("click", () => {
-      saveNotice.textContent = "";
-      goToStep(0);
     });
   }
 });

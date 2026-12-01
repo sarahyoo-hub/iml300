@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>write your note — receipts of us</title>
+    <meta
+      name="description"
+      content="A private place to write down what you're still carrying, and read what strangers have left behind."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="receipt">
+      <p class="receipt-meta">no. 0427 &middot; keep this receipt &middot; non-refundable</p>
+      <header class="site-header">
+        <a href="index.html" class="logo" aria-label="Receipts of us home">receipts of us</a>
+        <nav aria-label="Main navigation" class="main-nav">
+          <a href="index.html#the-space" class="nav-link hide-mobile">01 / About</a>
+          <a href="#leave-a-thought" class="nav-link">02 / write your note</a>
+        </nav>
+      </header>
+
+      <main>
+        <section id="leave-a-thought" class="writing-section">
+          <div class="writing-grid">
+            <div class="writing-intro">
+              <p class="eyebrow">A place for the unsaid</p>
+              <h2>Some things<br />need somewhere<br />to <span class="hand big">go.</span></h2>
+            </div>
+
+            <div class="writing-card">
+              <div class="category-options" id="category-options">
+                <button type="button" class="category-option" data-category="The little things">
+                  The little things <span>01</span>
+                </button>
+                <button type="button" class="category-option" data-category="The feeling">
+                  The feeling <span>02</span>
+                </button>
+                <button type="button" class="category-option selected" data-category="Left unsaid">
+                  Left unsaid <span>&#9679;</span>
+                </button>
+              </div>
+
+              <textarea id="thought" maxlength="500" class="note-page" aria-label="Write your note"></textarea>
+
+              <div class="step-actions">
+                <button type="button" class="btn-text" id="delete-thought">Delete</button>
+                <button type="button" class="btn-primary" id="post-thought" disabled>
+                  Post
+                  <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+                    <path d="M4 12h15m-6-6 6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+
+              <p class="muted" id="save-notice" role="status"></p>
+            </div>
+          </div>
+        </section>
+
+        <section id="echoes" class="echoes-section">
+          <div class="echoes-head">
+            <div>
+              <p class="eyebrow">The things we still carry</p>
+              <h2>Notes by strangers.</h2>
+            </div>
+            <p class="hand lead">
+              Different stories. Familiar feelings.<br />
+              Maybe one sounds like you.
+            </p>
+          </div>
+
+          <div class="memory-grid" id="memory-grid"></div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <a href="index.html" class="logo small" aria-label="Receipts of us home">receipts of us</a>
+        <p class="hand">A place to feel. Not a place to fix.</p>
+        <p>Made for the very human feeling of missing someone.</p>
+      </footer>
+
+      <div class="receipt-close">
+        <div class="barcode" aria-hidden="true"></div>
+        <p class="thank-you">*** thank you for keeping something ***</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

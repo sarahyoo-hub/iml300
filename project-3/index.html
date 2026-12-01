@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>after us.</title>
+    <title>receipts of us</title>
     <meta
       name="description"
       content="A quiet space for the closeness we miss, the words we keep, and the people we still carry."
@@ -12,36 +12,57 @@
   </head>
 
   <body>
-    <header class="site-header">
-      <a href="#" class="logo" aria-label="After us home">after us.</a>
+    <div class="receipt">
+      <p class="receipt-meta">no. 0427 &middot; keep this receipt &middot; non-refundable</p>
+      <header class="site-header">
+      <a href="#" class="logo" aria-label="Receipts of us home">receipts of us</a>
       <nav aria-label="Main navigation" class="main-nav">
-        <a href="#the-space" class="nav-link hide-mobile">01 / The space</a>
-        <a href="#echoes" class="nav-link">02 / The echoes</a>
-        <a href="#leave-a-thought" class="nav-link nav-cta"
-          >Leave a thought
-          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
-            <path d="M6 18 18 6M6 6h12v12" />
-          </svg>
-        </a>
+        <a href="#the-space" class="nav-link hide-mobile">01 / About</a>
+        <a href="write-a-note.html" class="nav-link">02 / write your note</a>
       </nav>
     </header>
 
     <main>
       <section id="the-space" class="hero">
+        <div class="paper-field" aria-hidden="true">
+          <div class="paper paper-1 paper-receipt paper-receipt-1 fold-half">
+            <div class="paper-base">
+              <p class="paper-receipt-text text-1a">I miss you<br />I miss our laughs<br />I miss your smile<br />I miss your presence<br />I miss us.</p>
+            </div>
+            <div class="paper-flap">
+              <p class="paper-receipt-text text-1b">I miss you<br />I miss our laughs<br />I miss your smile<br />I miss your presence<br />I miss us.</p>
+            </div>
+          </div>
+          <div class="paper paper-2 paper-receipt paper-receipt-2 fold-three-quarter">
+            <div class="paper-base"></div>
+            <div class="paper-flap">
+              <p class="paper-receipt-text">I met you when i was not looking for you and lost you when i loved you the most.</p>
+            </div>
+          </div>
+          <div class="paper paper-3 paper-receipt paper-receipt-3 fold-sixth">
+            <div class="paper-base">
+              <p class="paper-receipt-text text-3a">You drew memories in my mind I could never erase. You painted colors in my heart I could never replace.<br /><br />I miss what we never were.</p>
+            </div>
+            <div class="paper-flap">
+              <p class="paper-receipt-text text-3b">You drew memories in my mind I could never erase. You painted colors in my heart I could never replace.<br /><br />I miss what we never were.</p>
+            </div>
+          </div>
+          <div class="paper paper-4 paper-receipt paper-receipt-4 fold-corner">
+            <p class="paper-receipt-text paper-receipt-text-4">I thought we would have more time. Please do not forget me and all the things we did.</p>
+            <div class="corner-flap"></div>
+          </div>
+        </div>
         <div class="hero-copy">
-          <p class="eyebrow">An exploration of what remains</p>
           <h1>
-            Some absences<br />
-            have a <span class="hand accent">presence.</span>
+            Receipts<br />
+            of <span class="hand accent">us.</span>
           </h1>
-          <p class="hero-sub">
-            For the closeness we miss. The words we keep.<br />
-            The people we still carry.
-          </p>
-          <a href="#echoes" class="btn-primary"
-            >Find a familiar feeling
+          <a href="#echoes" class="btn-primary note-btn"
+            >Notes by strangers
             <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
-              <path d="M4 12h15m-6-6 6 6-6 6" />
+              <path d="M7 3h8l4 4v14H7z" />
+              <path d="M15 3v4h4" />
+              <path d="M9.5 12h5M9.5 15.5h5M9.5 8.5h2" />
             </svg>
           </a>
         </div>
@@ -50,11 +71,15 @@
           <div class="hands">
             <svg viewBox="0 0 1000 440" class="hands-svg" role="img" aria-label="Two reaching hands">
               <defs>
-                <filter id="soft"><feGaussianBlur stdDeviation="0.5" /></filter>
+                <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="3" seed="11" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" result="sketchy" />
+                  <feGaussianBlur in="sketchy" stdDeviation="0.35" />
+                </filter>
               </defs>
               <g
                 fill="#ffffff"
-                stroke="#242424"
+                stroke="#000000"
                 stroke-width="1.3"
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -86,22 +111,13 @@
                 </g>
               </g>
             </svg>
-            <p class="hand-label hand-label-left">the body remembers.</p>
-            <p class="hand-label hand-label-right">even when we let go.</p>
           </div>
         </div>
 
-        <div class="distance-control">
-          <label for="distance">CLOSENESS IS A FEELING.</label>
-          <input
-            id="distance"
-            type="range"
-            min="0"
-            max="100"
-            value="24"
-            aria-label="Distance between the hands"
-          />
-          <span class="hand distance-hint">try moving a little further apart</span>
+        <div class="ink-box">
+          <p>This project explores what it feels like to lose a relationship with someone. I have always found it interesting how someone can be such a big part of your everyday life and then suddenly become a stranger. Sometimes, what we miss is not necessarily the relationship itself, but the feeling of being understood, being physically close to someone, or simply having someone to share the little details of our day with.</p>
+          <p>Through interactive illustrations, visual storytelling, and anonymous messages, I want to create a website where people can express feelings that they may have a hard time putting into words.</p>
+          <p>I am creating this website for anyone who has experienced the loss of a meaningful connection. I think loneliness and emotional vulnerability are often overlooked in our society. People are expected to move on, and there can be a sense of shame in admitting that we still miss someone or feel lonely. I want this project to challenge that stigma. Rather than telling people how to move on, I want to create a space where people can sit with their emotions and feel a little less alone.</p>
         </div>
 
         <a href="#echoes" class="scroll-hint"
@@ -129,7 +145,7 @@
               <h3>Find an echo</h3>
               <p>Read a few words that feel like yours.</p>
             </a>
-            <a href="#leave-a-thought" class="step">
+            <a href="write-a-note.html" class="step">
               <span class="step-num">03 <span aria-hidden="true">↗</span></span>
               <h3>Leave a little</h3>
               <p>Give the unsaid somewhere to go.</p>
@@ -141,8 +157,8 @@
       <section id="echoes" class="echoes-section">
         <div class="echoes-head">
           <div>
-            <p class="eyebrow">02 / The things we still carry</p>
-            <h2>Echoes of us.</h2>
+            <p class="eyebrow">The things we still carry</p>
+            <h2>Notes by strangers.</h2>
           </div>
           <p class="hand lead">
             Different stories. Familiar feelings.<br />
@@ -172,7 +188,7 @@
             Illustrative voices, alongside your private thoughts.<br />
             Tap a heart to quietly say, &ldquo;I feel this too.&rdquo;
           </p>
-          <a href="#leave-a-thought" class="link-strong"
+          <a href="write-a-note.html" class="link-strong"
             >Your words belong here, too
             <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
               <path d="M6 18 18 6M6 6h12v12" />
@@ -180,112 +196,19 @@
           </a>
         </div>
       </section>
-
-      <section id="leave-a-thought" class="writing-section">
-        <div class="writing-grid">
-          <div class="writing-intro">
-            <p class="eyebrow">03 / A place for the unsaid</p>
-            <h2>Some things<br />need somewhere<br />to <span class="hand big">go.</span></h2>
-            <p class="writing-copy">
-              A memory. A feeling. The sentence you never sent. No names. No right words. Just a
-              little room to let it out.
-            </p>
-          </div>
-
-          <div class="writing-card">
-            <ol class="progress" aria-label="Writing progress">
-              <li class="progress-step current" data-step-label="0">01 / Feel</li>
-              <li class="progress-step" data-step-label="1">02 / Write</li>
-              <li class="progress-step" data-step-label="2">03 / Review</li>
-            </ol>
-
-            <div aria-live="polite">
-              <div class="step-panel" id="step-0" data-step-panel="0">
-                <h3>What&rsquo;s staying with you?</h3>
-                <p class="muted">Start with a feeling. You can change your mind.</p>
-                <div class="category-options" id="category-options">
-                  <button type="button" class="category-option" data-category="The little things">
-                    The little things <span>01</span>
-                  </button>
-                  <button type="button" class="category-option" data-category="The feeling">
-                    The feeling <span>02</span>
-                  </button>
-                  <button type="button" class="category-option selected" data-category="Left unsaid">
-                    Left unsaid <span>&#9679;</span>
-                  </button>
-                </div>
-                <button type="button" class="btn-primary btn-block" id="to-write">
-                  Find the words
-                  <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
-                    <path d="M4 12h15m-6-6 6 6-6 6" />
-                  </svg>
-                </button>
-              </div>
-
-              <div class="step-panel hidden" id="step-1" data-step-panel="1">
-                <label for="thought" class="step-label">What are you still carrying?</label>
-                <textarea
-                  id="thought"
-                  maxlength="500"
-                  placeholder="I still miss..."
-                ></textarea>
-                <p class="char-count"><span id="char-count">0</span> / 500</p>
-                <div class="step-actions">
-                  <button type="button" class="btn-text" id="back-to-feel">Back</button>
-                  <button type="button" class="btn-primary" id="to-review" disabled>
-                    Review your words
-                    <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
-                      <path d="M4 12h15m-6-6 6 6-6 6" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <div class="step-panel hidden" id="step-2" data-step-panel="2">
-                <h3>A little room for your words.</h3>
-                <p class="category-label" id="review-category">Left unsaid</p>
-                <p class="hand review-text" id="review-text"></p>
-                <div class="step-actions">
-                  <button type="button" class="btn-text" id="keep-writing">Keep writing</button>
-                  <button type="button" class="btn-primary" id="submit-thought">
-                    Leave it here
-                    <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
-                      <path d="M4 12h15m-6-6 6 6-6 6" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <div class="step-panel hidden" id="step-3" data-step-panel="3" role="status">
-                <p class="hand big-hand">You can set that down now.</p>
-                <h3>Your words have a place.</h3>
-                <p class="muted" id="save-notice"></p>
-                <a href="#echoes" class="btn-primary"
-                  >See your thought
-                  <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
-                    <path d="M4 12h15m-6-6 6 6-6 6" />
-                  </svg>
-                </a>
-                <button type="button" class="btn-text block" id="leave-another">
-                  Leave another thought
-                </button>
-              </div>
-            </div>
-
-            <p class="privacy-note">
-              Just for you. Saved in this browser, not sent to a server or shared with other
-              visitors.
-            </p>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
-      <a href="#" class="logo small">after us.</a>
+      <a href="#" class="logo small" aria-label="Receipts of us home">receipts of us</a>
       <p class="hand">A place to feel. Not a place to fix.</p>
       <p>Made for the very human feeling of missing someone.</p>
     </footer>
+
+    <div class="receipt-close">
+      <div class="barcode" aria-hidden="true"></div>
+      <p class="thank-you">*** thank you for keeping something ***</p>
+    </div>
+    </div>
 
     <script src="script.js"></script>
   </body>

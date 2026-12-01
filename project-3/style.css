@@ -1,10 +1,25 @@
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Sans:wght@400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Doto:wght@700;900&display=swap");
 
 :root {
   --black: #0a0a0a;
   --white: #ffffff;
-  --grey-line: #e5e5e5;
-  --grey-text: #525252;
+  --grey-line: rgba(10, 10, 10, 0.15);
+  --grey-text: rgba(10, 10, 10, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter,
+  .hand.accent,
+  .hand.big {
+    animation: none !important;
+  }
+
+  .paper-flap,
+  .corner-flap,
+  .fold-corner,
+  .paper-receipt-text {
+    transition: none !important;
+  }
 }
 
 * {
@@ -17,10 +32,72 @@ html {
 
 body {
   margin: 0;
-  background: var(--white);
+  background: var(--black);
   color: var(--black);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Courier Prime", ui-monospace, "SF Mono", monospace;
   overflow-x: hidden;
+  padding: 14px 0;
+}
+
+.receipt {
+  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
+  background: var(--white);
+}
+
+.receipt::before,
+.receipt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: linear-gradient(135deg, var(--white) 25%, transparent 25.5%) 0 0,
+    linear-gradient(225deg, var(--white) 25%, transparent 25.5%) 0 0;
+  background-size: 20px 20px;
+  background-repeat: repeat-x;
+  background-color: var(--black);
+}
+
+.receipt::before {
+  top: -14px;
+}
+
+.receipt::after {
+  bottom: -14px;
+  transform: scaleY(-1);
+}
+
+.receipt-meta {
+  margin: 0;
+  border-bottom: 1px dashed var(--grey-line);
+  padding: 10px 24px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey-text);
+}
+
+.barcode {
+  height: 42px;
+  width: 180px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--black) 0px,
+    var(--black) 2px,
+    transparent 2px,
+    transparent 5px,
+    var(--black) 5px,
+    var(--black) 6px,
+    transparent 6px,
+    transparent 10px,
+    var(--black) 10px,
+    var(--black) 13px,
+    transparent 13px,
+    transparent 15px
+  );
 }
 
 ::selection {
@@ -44,8 +121,9 @@ a {
 }
 
 .hand {
-  font-family: "Caveat", cursive;
-  font-weight: 500;
+  font-family: "Courier Prime", ui-monospace, monospace;
+  font-style: italic;
+  font-weight: 400;
 }
 
 .icon {
@@ -78,7 +156,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border-bottom: 1px solid var(--grey-line);
+  border-bottom: 1px dashed var(--grey-line);
   padding: 20px 24px;
 }
 
@@ -132,7 +210,7 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
-  border-bottom: 1px solid var(--black);
+  border-bottom: 1px dashed var(--black);
   padding-bottom: 2px;
 }
 
@@ -183,6 +261,19 @@ a {
   margin-top: 12px;
 }
 
+/* ---------- About page ---------- */
+
+.about-section {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 72px 24px 96px;
+  text-align: center;
+}
+
+.about-back {
+  justify-content: center;
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -193,6 +284,321 @@ a {
   text-align: center;
 }
 
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-copy .btn-primary {
+  pointer-events: auto;
+}
+
+.note-btn {
+  margin: 28px auto 0;
+}
+
+/* ---------- Scattered paper fragments ---------- */
+
+.paper-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.paper {
+  position: absolute;
+  perspective: 900px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), transparent 60%),
+    rgba(10, 10, 10, 0.08);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
+}
+
+.paper::before,
+.paper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  z-index: 2;
+  background: linear-gradient(135deg, var(--white) 25%, transparent 25.5%) 0 0,
+    linear-gradient(225deg, var(--white) 25%, transparent 25.5%) 0 0;
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+}
+
+.paper::before {
+  top: -1px;
+}
+
+.paper::after {
+  bottom: -1px;
+  transform: scaleY(-1);
+}
+
+.paper-base,
+.paper-flap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), transparent 60%),
+    rgba(10, 10, 10, 0.08);
+}
+
+.paper-flap {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), transparent 60%),
+    rgba(10, 10, 10, 0.13);
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0, 1);
+}
+
+.paper-1 {
+  top: -18px;
+  left: -2%;
+  width: 280px;
+  height: 427px;
+  transform: rotate(-17deg);
+}
+
+.paper-2 {
+  top: 10px;
+  right: -3%;
+  width: 220px;
+  height: 322px;
+  transform: rotate(12deg);
+}
+
+.paper-3 {
+  top: 340px;
+  left: 2%;
+  width: 180px;
+  height: 283px;
+  transform: rotate(-24deg);
+}
+
+.paper-4 {
+  top: 200px;
+  right: 9%;
+  width: 150px;
+  height: 243px;
+  transform: rotate(9deg);
+  transition: transform 0.25s ease;
+}
+
+/* All four papers are real receipt photos exported from Figma (backgrounds
+   removed in Figma for the two that had them baked in). No grey backing and
+   no torn zig-zag edges on any of them — just the photo, straight on white. */
+.paper-receipt {
+  background: none;
+  box-shadow: none;
+}
+
+.paper-receipt::before,
+.paper-receipt::after {
+  content: none;
+}
+
+.paper-receipt-1 .paper-base,
+.paper-receipt-1 .paper-flap {
+  background-color: transparent;
+  background-image: url("assets/receipt-paper.png");
+  background-repeat: no-repeat;
+  background-size: 280px 427px;
+}
+
+.paper-receipt-1 .paper-base {
+  background-position: 0 0;
+}
+
+.paper-receipt-1 .paper-flap {
+  background-position: -140px 0;
+}
+
+/* paper-2: horizontal hinge — base is the top slice, flap is the bottom */
+.paper-receipt-2 .paper-base,
+.paper-receipt-2 .paper-flap {
+  background-color: transparent;
+  background-image: url("assets/receipt-2.png");
+  background-repeat: no-repeat;
+  background-size: 220px 322px;
+}
+
+.paper-receipt-2 .paper-base {
+  background-position: 0 0;
+}
+
+.paper-receipt-2 .paper-flap {
+  background-position: 0 -80.5px;
+}
+
+/* paper-3: vertical hinge — base is the left 2/3, flap is the right 1/3 */
+.paper-receipt-3 .paper-base,
+.paper-receipt-3 .paper-flap {
+  background-color: transparent;
+  background-image: url("assets/receipt-3.png");
+  background-repeat: no-repeat;
+  background-size: 180px 283px;
+}
+
+.paper-receipt-3 .paper-base {
+  background-position: 0 0;
+}
+
+.paper-receipt-3 .paper-flap {
+  background-position: -120px 0;
+}
+
+/* paper-4: corner fold, single sheet, no base/flap split needed */
+.paper-receipt-4 {
+  background-image: url("assets/receipt-4.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.paper-receipt-text {
+  position: absolute;
+  top: 7%;
+  left: 10%;
+  right: 10%;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font-family: "Courier Prime", ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1.6;
+  color: rgba(20, 20, 20, 0.8);
+  pointer-events: none;
+}
+
+/* paper-1 and paper-3's text is split into two identical copies — one
+   inside .paper-base, one inside .paper-flap. Each is sized and offset to
+   represent the SAME full-width, paper-centered text block; .paper-base
+   and .paper-flap both clip via overflow:hidden, so each copy only shows
+   its own half, split exactly at the fold hinge. The flap's copy then
+   folds away with it naturally, since it's genuinely part of that layer —
+   not a separate element rotating as a whole rigid block. */
+.text-1a,
+.text-1b {
+  left: auto;
+  right: auto;
+  width: 224px;
+}
+
+.text-1a {
+  left: 28px;
+}
+
+.text-1b {
+  left: -112px;
+}
+
+.text-3a,
+.text-3b {
+  left: auto;
+  right: auto;
+  width: 144px;
+}
+
+.text-3a {
+  left: 18px;
+}
+
+.text-3b {
+  left: -102px;
+}
+
+@media (max-width: 760px) {
+  .paper-field {
+    display: none;
+  }
+}
+
+/* fold in half: a vertical hinge straight down the middle */
+.fold-half .paper-base {
+  left: 0;
+  width: 50%;
+}
+
+.fold-half .paper-flap {
+  left: 50%;
+  width: 50%;
+  transform-origin: left center;
+}
+
+.fold-half:hover .paper-flap {
+  transform: rotateY(-180deg);
+}
+
+/* fold 3/4: a horizontal hinge, most of the sheet swings up and over */
+.fold-three-quarter .paper-base {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 25%;
+}
+
+.fold-three-quarter .paper-flap {
+  top: 25%;
+  left: 0;
+  width: 100%;
+  height: 75%;
+  transform-origin: center top;
+}
+
+.fold-three-quarter:hover .paper-flap {
+  transform: rotateX(180deg);
+}
+
+/* fold 2/6: a smaller vertical flap folds back over part of the sheet */
+.fold-sixth .paper-base {
+  left: 0;
+  width: 66.666%;
+}
+
+.fold-sixth .paper-flap {
+  left: 66.666%;
+  width: 33.333%;
+  transform-origin: left center;
+}
+
+.fold-sixth:hover .paper-flap {
+  transform: rotateY(-180deg);
+}
+
+/* corner fold: a real diagonal flip of the bottom-right corner, using the
+   same 3D-rotate technique as the other folds (not a flat drawn triangle) */
+.corner-flap {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(100% 100%, 100% 50%, 50% 100%);
+  transform-origin: 100% 50%;
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0, 1);
+}
+
+/* kept clear of the corner-flap's triangle, which covers the bottom-right half */
+.paper-receipt-text-4 {
+  top: 33%;
+  left: 8%;
+  right: 8%;
+  font-size: 9px;
+}
+
+
+.paper-receipt-4 .corner-flap {
+  background-image: url("assets/receipt-4.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.fold-corner:hover .corner-flap {
+  transform: rotate3d(-150, 243, 0, 165deg);
+}
+
+.fold-corner:hover {
+  transform: rotate(9deg) translateY(-4px);
+}
+
 @media (min-width: 800px) {
   .hero {
     padding-top: 80px;
@@ -201,10 +607,22 @@ a {
 
 .hero-copy h1 {
   padding: 0 16px;
+  font-family: "Doto", "Courier Prime", monospace;
   font-size: 58px;
   font-weight: 900;
   line-height: 0.95;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.hero-copy h1 .hand.accent {
+  display: inline;
+  transform: none;
+  font-family: inherit;
+  font-size: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
 }
 
 @media (min-width: 640px) {
@@ -236,19 +654,40 @@ a {
   color: var(--grey-text);
 }
 
-.hero-copy .btn-primary {
-  margin: 24px auto 0;
+.ink-box {
+  position: relative;
+  margin: 64px auto 0;
+  max-width: 520px;
+  padding: 26px 28px;
+  background: radial-gradient(ellipse 70% 60% at 22% 15%, rgba(70, 70, 70, 0.4), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(60, 60, 60, 0.35), transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(90, 90, 90, 0.25), transparent 70%),
+    var(--black);
+  text-align: left;
+}
+
+.ink-box p {
+  margin: 0 0 14px;
+  font-family: "Courier Prime", ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ink-box p:last-child {
+  margin-bottom: 0;
 }
 
 .hands-wrap {
   position: relative;
-  margin-top: 0;
+  margin-top: 90px;
   height: 270px;
+  pointer-events: none;
 }
 
 @media (min-width: 800px) {
   .hands-wrap {
-    margin-top: -12px;
+    margin-top: 60px;
     height: 310px;
   }
 }
@@ -304,35 +743,6 @@ a {
   transform: rotate(6deg);
 }
 
-.distance-control {
-  position: relative;
-  margin: -4px auto 0;
-  max-width: 256px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.distance-control label {
-  margin-bottom: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--grey-text);
-}
-
-.distance-control input[type="range"] {
-  height: 44px;
-  width: 176px;
-  cursor: ew-resize;
-  accent-color: var(--black);
-}
-
-.distance-hint {
-  font-size: 24px;
-  color: var(--grey-text);
-}
-
 .scroll-hint {
   position: relative;
   margin: 40px auto 0;
@@ -349,8 +759,8 @@ a {
 /* ---------- Room section ---------- */
 
 .room-section {
-  border-top: 1px solid var(--grey-line);
-  border-bottom: 1px solid var(--grey-line);
+  border-top: 1px dashed var(--grey-line);
+  border-bottom: 1px dashed var(--grey-line);
   padding: 64px 24px;
 }
 
@@ -403,10 +813,36 @@ a {
 }
 
 .step {
+  position: relative;
   display: block;
   min-height: 44px;
-  border-top: 1px solid var(--black);
+  border-top: 1px dashed var(--black);
   padding-top: 16px;
+  transition: transform 0.2s ease;
+}
+
+.step::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  border-style: solid;
+  border-width: 0 0 10px 10px;
+  border-color: transparent transparent var(--black) transparent;
+  transition: border-width 0.2s ease;
+}
+
+.step:hover,
+.step:focus-visible {
+  transform: translateY(-3px);
+}
+
+.step:hover::after,
+.step:focus-visible::after {
+  border-width: 0 0 20px 20px;
 }
 
 .step-num {
@@ -492,7 +928,7 @@ a {
 
 .filter-btn {
   min-height: 44px;
-  border: 1px solid var(--grey-line);
+  border: 1px dashed var(--grey-line);
   background: var(--white);
   padding: 0 20px;
   font-size: 14px;
@@ -529,23 +965,94 @@ a {
 }
 
 .memory-card {
+  position: relative;
   display: flex;
   min-height: 320px;
   flex-direction: column;
-  border: 1px solid var(--grey-line);
+  border: 1px dashed var(--grey-line);
   background: var(--white);
   padding: 28px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.memory-card::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  box-shadow: -6px -6px 10px -4px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.memory-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  border-style: solid;
+  border-width: 0 0 12px 12px;
+  border-color: transparent transparent var(--black) transparent;
+  transition: border-width 0.2s ease;
+}
+
+.memory-card:hover,
+.memory-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.12);
+}
+
+.memory-card:hover::after,
+.memory-card:focus-within::after {
+  border-width: 0 0 26px 26px;
+}
+
+.memory-card:hover::before,
+.memory-card:focus-within::before {
+  opacity: 1;
+}
+
+.memory-card-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--grey-line);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.memory-card-date {
+  font-weight: 400;
+  font-style: italic;
+  text-transform: none;
+  color: var(--grey-text);
 }
 
 .memory-card-head {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--grey-text);
+}
+
+.memory-card-head .leader {
+  flex: 1;
+  border-bottom: 1px dotted var(--grey-text);
+  margin-bottom: 3px;
 }
 
 .memory-card-text {
@@ -640,7 +1147,7 @@ a {
 /* ---------- Writing / leave-a-thought ---------- */
 
 .writing-section {
-  border-top: 1px solid var(--grey-line);
+  border-top: 1px dashed var(--grey-line);
   scroll-margin-top: 32px;
   padding: 72px 24px;
 }
@@ -682,7 +1189,7 @@ a {
 
 .writing-card {
   min-width: 0;
-  border: 1px solid var(--grey-line);
+  border: 1px dashed var(--grey-line);
   padding: 24px;
 }
 
@@ -698,7 +1205,7 @@ a {
   list-style: none;
   justify-content: space-between;
   gap: 8px;
-  border-bottom: 1px solid var(--grey-line);
+  border-bottom: 1px dashed var(--grey-line);
   padding: 0 0 20px;
   font-size: 12px;
   font-weight: 700;
@@ -738,7 +1245,7 @@ a {
   min-height: 56px;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid var(--grey-line);
+  border: 1px dashed var(--grey-line);
   background: var(--white);
   padding: 0 16px;
   text-align: left;
@@ -759,22 +1266,25 @@ a {
   letter-spacing: -0.01em;
 }
 
-#thought {
+.note-page {
+  display: block;
   margin-top: 20px;
-  min-height: 192px;
+  min-height: 260px;
   width: 100%;
   resize: vertical;
-  border: none;
-  border-bottom: 1px solid #d4d4d4;
+  border: 1px dashed var(--grey-line);
   background: var(--white);
-  padding: 12px 0;
-  font-family: "Caveat", cursive;
-  font-size: 30px;
+  padding: 20px;
+  font-family: "Courier Prime", ui-monospace, monospace;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.9;
   color: inherit;
 }
 
-#thought::placeholder {
-  color: var(--grey-text);
+.note-page:focus-visible {
+  outline: none;
+  border-color: var(--black);
 }
 
 .char-count {
@@ -801,7 +1311,7 @@ a {
 
 .step-actions .btn-primary:disabled {
   cursor: not-allowed;
-  background: #a3a3a3;
+  background: var(--grey-text);
 }
 
 .category-label {
@@ -832,7 +1342,7 @@ a {
 
 .privacy-note {
   margin-top: 28px;
-  border-top: 1px solid var(--grey-line);
+  border-top: 1px dashed var(--grey-line);
   padding-top: 16px;
   font-size: 12px;
   line-height: 24px;
@@ -849,7 +1359,7 @@ a {
   align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
-  border-top: 1px solid var(--grey-line);
+  border-top: 1px dashed var(--grey-line);
   padding: 32px 24px;
   font-size: 12px;
   color: var(--grey-text);
@@ -878,4 +1388,19 @@ a {
 
 .site-footer .hand {
   font-size: 24px;
+}
+
+.receipt-close {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 24px 36px;
+}
+
+.thank-you {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey-text);
 }
