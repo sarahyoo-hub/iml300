@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>encourage someone — receipts of us</title>
+    <meta
+      name="description"
+      content="Draw something kind with colored pencils and send it to a stranger."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <a href="mailbox.html" class="mailbox-btn" id="mailbox-btn" aria-label="You have mail">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="1.5" />
+        <path d="M3 7l9 6 9-6" />
+      </svg>
+      <span class="mailbox-dot" id="mailbox-dot" hidden></span>
+    </a>
+
+    <div class="receipt">
+      <p class="receipt-meta">no. 0427 &middot; keep this receipt &middot; non-refundable</p>
+      <header class="site-header">
+        <a href="index.html" class="logo" aria-label="Receipts of us home">order 0222</a>
+        <nav aria-label="Main navigation" class="main-nav">
+          <a href="index.html#the-space" class="nav-link hide-mobile">01 / About</a>
+          <a href="write-a-note.html" class="nav-link">02 / write your note</a>
+          <a href="music-to-cope.html" class="nav-link">03 / music to cope</a>
+          <a href="encourage-someone.html" class="nav-link">04 / encourage someone</a>
+        </nav>
+      </header>
+
+      <main>
+        <section id="encourage" class="encourage-section">
+          <p class="eyebrow">Something kind, something small</p>
+          <h2>Encourage someone.</h2>
+          <p class="encourage-copy">
+            Draw a little something with colored pencils. When you're ready, print it and send it to a stranger who might need it.
+          </p>
+
+          <div class="encourage-layout">
+            <div class="encourage-canvas-wrap">
+              <canvas id="draw-canvas" width="640" height="420" aria-label="Drawing canvas"></canvas>
+            </div>
+
+            <div class="encourage-tools">
+              <p class="tools-label">Colored pencils</p>
+              <div class="pencil-row" id="pencil-row">
+                <button type="button" class="pencil-swatch selected" data-color="#AFD9EE" aria-label="Light blue pencil" style="--swatch: #AFD9EE"></button>
+                <button type="button" class="pencil-swatch" data-color="#B7E3B8" aria-label="Green pencil" style="--swatch: #B7E3B8"></button>
+                <button type="button" class="pencil-swatch" data-color="#F6C9DA" aria-label="Light pink pencil" style="--swatch: #F6C9DA"></button>
+                <button type="button" class="pencil-swatch" data-color="#FBEDB4" aria-label="Pale yellow pencil" style="--swatch: #FBEDB4"></button>
+                <button type="button" class="pencil-swatch" data-color="#F3AE72" aria-label="Orange pencil" style="--swatch: #F3AE72"></button>
+                <button type="button" class="pencil-swatch" data-color="#CBACE2" aria-label="Purple pencil" style="--swatch: #CBACE2"></button>
+                <button type="button" class="pencil-swatch" data-color="#0a0a0a" aria-label="Black pencil" style="--swatch: #0a0a0a"></button>
+                <button type="button" class="pencil-swatch pencil-swatch-white" data-color="#ffffff" aria-label="White pencil" style="--swatch: #ffffff"></button>
+              </div>
+
+              <div class="encourage-actions">
+                <button type="button" class="btn-text" id="clear-canvas">Clear</button>
+                <button type="button" class="btn-primary" id="send-letter-btn">
+                  Print receipt
+                  <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+                    <path d="M4 12h15m-6-6 6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+
+              <p class="muted" id="send-notice" role="status"></p>
+            </div>
+          </div>
+
+          <div class="letter-print-wrap" id="letter-print-wrap" aria-hidden="true">
+            <div class="letter-print-strip" id="letter-print-strip">
+              <img id="letter-print-img" alt="" />
+              <button type="button" class="btn-primary send-stranger-btn" id="send-stranger-btn">
+                Send it to a stranger
+                <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+                  <path d="M4 12h15m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+              <p class="thank-you" id="sent-confirm" hidden>*** sent to a stranger ***</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <a href="index.html" class="logo small" aria-label="Receipts of us home">receipts of us</a>
+        <p class="hand">A place to feel. Not a place to fix.</p>
+      </footer>
+
+      <div class="receipt-close">
+        <div class="barcode" aria-hidden="true"></div>
+        <p class="thank-you">*** thank you for keeping something ***</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>a letter for you — receipts of us</title>
+    <meta name="description" content="A stranger has sent you a letter." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <a href="mailbox.html" class="mailbox-btn" id="mailbox-btn" aria-label="You have mail">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="1.5" />
+        <path d="M3 7l9 6 9-6" />
+      </svg>
+      <span class="mailbox-dot" id="mailbox-dot" hidden></span>
+    </a>
+
+    <div class="receipt">
+      <p class="receipt-meta">no. 0427 &middot; keep this receipt &middot; non-refundable</p>
+      <header class="site-header">
+        <a href="index.html" class="logo" aria-label="Receipts of us home">order 0222</a>
+        <nav aria-label="Main navigation" class="main-nav">
+          <a href="index.html#the-space" class="nav-link hide-mobile">01 / About</a>
+          <a href="write-a-note.html" class="nav-link">02 / write your note</a>
+          <a href="music-to-cope.html" class="nav-link">03 / music to cope</a>
+          <a href="encourage-someone.html" class="nav-link">04 / encourage someone</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="mailbox-section">
+          <p class="eyebrow">Someone was thinking of you</p>
+          <h2>A stranger has sent<br />you a letter.</h2>
+
+          <div class="unwrap-wrap">
+            <div class="envelope" id="unwrap-receipt">
+              <div class="envelope-letter">
+                <img id="unwrap-img" alt="A stranger's drawing" />
+              </div>
+              <div class="envelope-body"></div>
+              <div class="envelope-flap"></div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="unwrap-btn">
+            Open it
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path d="M4 12h15m-6-6 6 6-6 6" />
+            </svg>
+          </button>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <a href="index.html" class="logo small" aria-label="Receipts of us home">receipts of us</a>
+        <p class="hand">A place to feel. Not a place to fix.</p>
+      </footer>
+
+      <div class="receipt-close">
+        <div class="barcode" aria-hidden="true"></div>
+        <p class="thank-you">*** thank you for keeping something ***</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
