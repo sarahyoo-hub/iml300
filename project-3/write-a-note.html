@@ -12,6 +12,12 @@
   </head>
 
   <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter id="pencil-texture" x="-30%" y="-30%" width="160%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
     <div class="receipt">
       <p class="receipt-meta">no. 0427 &middot; keep this receipt &middot; non-refundable</p>
       <header class="site-header">
@@ -24,62 +30,95 @@
 
       <main>
         <section id="leave-a-thought" class="writing-section">
-          <div class="writing-grid">
-            <div class="writing-intro">
-              <p class="eyebrow">A place for the unsaid</p>
-              <h2>Some things<br />need somewhere<br />to <span class="hand big">go.</span></h2>
-            </div>
-
-            <div class="writing-card">
-              <div class="category-options" id="category-options">
-                <button type="button" class="category-option" data-category="The little things">
-                  The little things <span>01</span>
-                </button>
-                <button type="button" class="category-option" data-category="The feeling">
-                  The feeling <span>02</span>
-                </button>
-                <button type="button" class="category-option selected" data-category="Left unsaid">
-                  Left unsaid <span>&#9679;</span>
-                </button>
-              </div>
-
-              <textarea id="thought" maxlength="500" class="note-page" aria-label="Write your note"></textarea>
-
-              <div class="step-actions">
-                <button type="button" class="btn-text" id="delete-thought">Delete</button>
-                <button type="button" class="btn-primary" id="post-thought" disabled>
-                  Post
-                  <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
-                    <path d="M4 12h15m-6-6 6 6-6 6" />
-                  </svg>
-                </button>
-              </div>
-
-              <p class="muted" id="save-notice" role="status"></p>
-            </div>
+          <div class="writing-intro">
+            <p class="eyebrow">A place for the unsaid</p>
+            <h2>Write your <span class="hand big">thought.</span></h2>
           </div>
+
+          <div class="category-options" id="category-options">
+            <button type="button" class="category-option" data-category="The little things">
+              The little things <span>01</span>
+            </button>
+            <button type="button" class="category-option" data-category="The feeling">
+              The feeling <span>02</span>
+            </button>
+            <button type="button" class="category-option selected" data-category="Left unsaid">
+              Left unsaid <span>&#9679;</span>
+            </button>
+          </div>
+
+          <div class="note-page-wrap">
+            <textarea id="thought" maxlength="500" class="note-page" aria-label="Write your note" autofocus></textarea>
+            <button type="button" class="btn-primary note-post" id="post-thought" disabled>
+              Post
+              <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+                <path d="M4 12h15m-6-6 6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+
+          <p class="muted" id="save-notice" role="status"></p>
         </section>
 
         <section id="echoes" class="echoes-section">
-          <div class="echoes-head">
-            <div>
-              <p class="eyebrow">The things we still carry</p>
-              <h2>Notes by strangers.</h2>
+          <div class="scribble-field" aria-hidden="true">
+            <span class="scribble c-orange" style="top: 95%; left: 2%; transform: rotate(-5deg);">lost a partner</span>
+            <span class="scribble c-blue" style="top: 95%; left: 24%; transform: rotate(4deg);">touch deprived</span>
+            <span class="scribble c-pink" style="top: 95%; left: 46%; transform: rotate(-4deg);">left unsaid</span>
+            <span class="scribble c-purple" style="top: 95%; right: 2%; transform: rotate(5deg);">quiet ache</span>
+
+            <svg class="scribble-mark c-blue" style="top: 94%; left: 70%; transform: rotate(-8deg);" viewBox="0 0 100 50"><path d="M4 34 Q 25 4 50 26 T 96 18" /></svg>
+
+            <span class="scribble-star c-yellow" style="top: 95%; left: 15%; transform: rotate(-12deg);">&#10022;</span>
+            <span class="scribble-star c-yellow" style="top: 95%; left: 37%; transform: rotate(10deg);">&#9733;</span>
+            <span class="scribble-star c-yellow" style="top: 95%; right: 20%; transform: rotate(-8deg);">&#10022;</span>
+          </div>
+          <div class="echoes-head-wrap">
+            <div class="echoes-head">
+              <div>
+                <p class="eyebrow">The things we still carry</p>
+                <h2>Notes by strangers.</h2>
+              </div>
             </div>
-            <p class="hand lead">
-              Different stories. Familiar feelings.<br />
-              Maybe one sounds like you.
-            </p>
+          </div>
+
+          <p class="echoes-subtitle">Made for the very human feeling of missing someone.</p>
+
+          <div role="tablist" aria-label="Filter memories" class="filters" id="filters">
+            <button type="button" role="tab" aria-selected="true" data-category="All feelings" class="filter-btn active">
+              All feelings
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="The little things" class="filter-btn">
+              The little things
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="The feeling" class="filter-btn">
+              The feeling
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-category="Left unsaid" class="filter-btn">
+              Left unsaid
+            </button>
           </div>
 
           <div class="memory-grid" id="memory-grid"></div>
+
+          <div class="echoes-foot">
+            <p>
+              Illustrative voices, alongside your private thoughts.<br />
+              Tap a heart to quietly say, &ldquo;I feel this too.&rdquo;
+            </p>
+            <a href="#leave-a-thought" class="link-strong"
+              >Your words belong here, too
+              <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+                <path d="M6 18 18 6M6 6h12v12" />
+              </svg>
+            </a>
+          </div>
         </section>
       </main>
 
       <footer class="site-footer">
         <a href="index.html" class="logo small" aria-label="Receipts of us home">receipts of us</a>
         <p class="hand">A place to feel. Not a place to fix.</p>
-        <p>Made for the very human feeling of missing someone.</p>
       </footer>
 
       <div class="receipt-close">

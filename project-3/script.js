@@ -198,6 +198,80 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ---------- Thick typewriter-style block caret ----------
+
+  const noteWrap = document.querySelector(".note-page-wrap");
+
+  if (noteWrap && thoughtInput) {
+    const fakeCaret = document.createElement("div");
+    fakeCaret.className = "fake-caret";
+    noteWrap.appendChild(fakeCaret);
+
+    const mirror = document.createElement("div");
+    mirror.setAttribute("aria-hidden", "true");
+    mirror.style.position = "absolute";
+    mirror.style.top = "0";
+    mirror.style.left = "0";
+    mirror.style.visibility = "hidden";
+    mirror.style.whiteSpace = "pre-wrap";
+    mirror.style.wordWrap = "break-word";
+    mirror.style.pointerEvents = "none";
+    noteWrap.appendChild(mirror);
+
+    const MIRROR_PROPS = [
+      "boxSizing",
+      "width",
+      "paddingTop",
+      "paddingRight",
+      "paddingBottom",
+      "paddingLeft",
+      "borderTopWidth",
+      "borderRightWidth",
+      "borderBottomWidth",
+      "borderLeftWidth",
+      "fontFamily",
+      "fontSize",
+      "fontStyle",
+      "fontWeight",
+      "lineHeight",
+      "letterSpacing",
+    ];
+
+    function syncMirrorStyle() {
+      const cs = getComputedStyle(thoughtInput);
+      MIRROR_PROPS.forEach((prop) => {
+        mirror.style[prop] = cs[prop];
+      });
+      mirror.style.width = thoughtInput.clientWidth + "px";
+    }
+
+    function updateCaret() {
+      syncMirrorStyle();
+      const pos = thoughtInput.selectionStart;
+      const value = thoughtInput.value;
+      const before = value.slice(0, pos);
+      const after = value.slice(pos);
+
+      mirror.textContent = "";
+      mirror.appendChild(document.createTextNode(before));
+      const marker = document.createElement("span");
+      marker.textContent = after[0] || ".";
+      mirror.appendChild(marker);
+
+      const top = marker.offsetTop - thoughtInput.scrollTop;
+      const left = marker.offsetLeft - thoughtInput.scrollLeft;
+
+      fakeCaret.style.top = top + "px";
+      fakeCaret.style.left = left + "px";
+    }
+
+    ["input", "click", "keyup", "focus", "scroll"].forEach((evt) => {
+      thoughtInput.addEventListener(evt, updateCaret);
+    });
+    window.addEventListener("resize", updateCaret);
+    updateCaret();
+  }
+
   if (deleteThoughtBtn && thoughtInput) {
     deleteThoughtBtn.addEventListener("click", () => {
       thoughtInput.value = "";
@@ -240,6 +314,18 @@ document.addEventListener("DOMContentLoaded", () => {
         b.setAttribute("aria-selected", String(active));
       });
       renderMemories();
+    });
+  }
+
+  // ---------- Print button: rolls out the ink-box statement ----------
+
+  const printBtn = document.getElementById("print-btn");
+  const inkBox = document.getElementById("ink-box");
+
+  if (printBtn && inkBox) {
+    printBtn.addEventListener("click", () => {
+      const printed = inkBox.classList.toggle("show");
+      printBtn.setAttribute("aria-expanded", String(printed));
     });
   }
 });

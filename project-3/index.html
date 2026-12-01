@@ -12,6 +12,12 @@
   </head>
 
   <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter id="pencil-texture" x="-30%" y="-30%" width="160%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
     <div class="receipt">
       <p class="receipt-meta">no. 0427 &middot; keep this receipt &middot; non-refundable</p>
       <header class="site-header">
@@ -52,12 +58,30 @@
             <div class="corner-flap"></div>
           </div>
         </div>
+
+        <div class="scribble-field" aria-hidden="true">
+          <span class="scribble c-orange" style="top: 52%; left: 36%; transform: rotate(-4deg);">left unsaid</span>
+          <span class="scribble c-blue" style="top: 57%; left: 1%; transform: rotate(-6deg);">touch starved</span>
+          <span class="scribble c-pink" style="top: 61%; right: 1%; transform: rotate(5deg);">miss you</span>
+          <span class="scribble c-purple" style="top: 71%; left: 1%; transform: rotate(5deg);">lost myself</span>
+          <span class="scribble c-orange" style="top: 75%; right: 1%; transform: rotate(-5deg);">quiet ache</span>
+          <span class="scribble c-black" style="top: 85%; left: 1%; transform: rotate(-4deg);">still missing</span>
+          <span class="scribble c-blue" style="top: 90%; right: 1%; transform: rotate(6deg);">not the same</span>
+          <span class="scribble c-pink" style="top: 99%; left: 34%; transform: rotate(4deg);">replay it</span>
+
+          <svg class="scribble-mark c-blue" style="top: 64%; left: 2%; transform: rotate(-10deg);" viewBox="0 0 100 50"><path d="M4 34 Q 25 4 50 26 T 96 18" /></svg>
+          <svg class="scribble-mark c-pink" style="top: 80%; right: 2%; transform: rotate(8deg);" viewBox="0 0 100 50"><path d="M4 18 Q 32 42 64 14 T 96 30" /></svg>
+
+          <span class="scribble-star c-yellow" style="top: 58%; right: 3%; transform: rotate(14deg);">&#9733;</span>
+          <span class="scribble-star c-yellow" style="top: 94%; left: 3%; transform: rotate(-10deg);">&#10022;</span>
+        </div>
+
         <div class="hero-copy">
           <h1>
             Receipts<br />
             of <span class="hand accent">us.</span>
           </h1>
-          <a href="#echoes" class="btn-primary note-btn"
+          <a href="write-a-note.html#echoes" class="btn-primary note-btn"
             >Notes by strangers
             <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
               <path d="M7 3h8l4 4v14H7z" />
@@ -65,6 +89,7 @@
               <path d="M9.5 12h5M9.5 15.5h5M9.5 8.5h2" />
             </svg>
           </a>
+          <p class="credit-line">networking care by sarah yoo</p>
         </div>
 
         <div class="hands-wrap">
@@ -114,86 +139,19 @@
           </div>
         </div>
 
-        <div class="ink-box">
-          <p>This project explores what it feels like to lose a relationship with someone. I have always found it interesting how someone can be such a big part of your everyday life and then suddenly become a stranger. Sometimes, what we miss is not necessarily the relationship itself, but the feeling of being understood, being physically close to someone, or simply having someone to share the little details of our day with.</p>
-          <p>Through interactive illustrations, visual storytelling, and anonymous messages, I want to create a website where people can express feelings that they may have a hard time putting into words.</p>
-          <p>I am creating this website for anyone who has experienced the loss of a meaningful connection. I think loneliness and emotional vulnerability are often overlooked in our society. People are expected to move on, and there can be a sense of shame in admitting that we still miss someone or feel lonely. I want this project to challenge that stigma. Rather than telling people how to move on, I want to create a space where people can sit with their emotions and feel a little less alone.</p>
-        </div>
-
-        <a href="#echoes" class="scroll-hint"
-          >You're not the only one
-          <svg viewBox="0 0 24 24" class="icon rotate-90" aria-hidden="true">
-            <path d="M4 12h15m-6-6 6 6-6 6" />
-          </svg>
-        </a>
-      </section>
-
-      <section class="room-section">
-        <div class="room-grid">
-          <div>
-            <p class="eyebrow">No instructions for moving on.</p>
-            <h2>Just a little room<br />to <span class="hand big">feel something.</span></h2>
-          </div>
-          <div class="steps-grid">
-            <a href="#the-space" class="step">
-              <span class="step-num">01 <span aria-hidden="true">↗</span></span>
-              <h3>Feel the distance</h3>
-              <p>Move the hands. Notice what stays.</p>
-            </a>
-            <a href="#echoes" class="step">
-              <span class="step-num">02 <span aria-hidden="true">↗</span></span>
-              <h3>Find an echo</h3>
-              <p>Read a few words that feel like yours.</p>
-            </a>
-            <a href="write-a-note.html" class="step">
-              <span class="step-num">03 <span aria-hidden="true">↗</span></span>
-              <h3>Leave a little</h3>
-              <p>Give the unsaid somewhere to go.</p>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section id="echoes" class="echoes-section">
-        <div class="echoes-head">
-          <div>
-            <p class="eyebrow">The things we still carry</p>
-            <h2>Notes by strangers.</h2>
-          </div>
-          <p class="hand lead">
-            Different stories. Familiar feelings.<br />
-            Maybe one sounds like you.
-          </p>
-        </div>
-
-        <div role="tablist" aria-label="Filter memories" class="filters" id="filters">
-          <button type="button" role="tab" aria-selected="true" data-category="All feelings" class="filter-btn active">
-            All feelings
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-category="The little things" class="filter-btn">
-            The little things
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-category="The feeling" class="filter-btn">
-            The feeling
-          </button>
-          <button type="button" role="tab" aria-selected="false" data-category="Left unsaid" class="filter-btn">
-            Left unsaid
-          </button>
-        </div>
-
-        <div class="memory-grid" id="memory-grid"></div>
-
-        <div class="echoes-foot">
-          <p>
-            Illustrative voices, alongside your private thoughts.<br />
-            Tap a heart to quietly say, &ldquo;I feel this too.&rdquo;
-          </p>
-          <a href="write-a-note.html" class="link-strong"
-            >Your words belong here, too
+        <div class="ink-box-wrap">
+          <button type="button" class="print-btn" id="print-btn" aria-expanded="false" aria-controls="ink-box">
+            Print
             <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
-              <path d="M6 18 18 6M6 6h12v12" />
+              <path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2" />
+              <path d="M6 14h12v7H6z" />
             </svg>
-          </a>
+          </button>
+          <div class="ink-box" id="ink-box">
+            <p>This project explores what it feels like to lose a relationship with someone. I have always found it interesting how someone can be such a big part of your everyday life and then suddenly become a stranger. Sometimes, what we miss is not necessarily the relationship itself, but the feeling of being understood, being physically close to someone, or simply having someone to share the little details of our day with.</p>
+            <p>Through interactive illustrations, visual storytelling, and anonymous messages, I want to create a website where people can express feelings that they may have a hard time putting into words.</p>
+            <p>I am creating this website for anyone who has experienced the loss of a meaningful connection. I think loneliness and emotional vulnerability are often overlooked in our society. People are expected to move on, and there can be a sense of shame in admitting that we still miss someone or feel lonely. I want this project to challenge that stigma. Rather than telling people how to move on, I want to create a space where people can sit with their emotions and feel a little less alone.</p>
+          </div>
         </div>
       </section>
     </main>
@@ -201,7 +159,6 @@
     <footer class="site-footer">
       <a href="#" class="logo small" aria-label="Receipts of us home">receipts of us</a>
       <p class="hand">A place to feel. Not a place to fix.</p>
-      <p>Made for the very human feeling of missing someone.</p>
     </footer>
 
     <div class="receipt-close">
