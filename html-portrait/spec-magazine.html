@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Life is a Circus — SPEC. Magazine</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="spec-magazine.css" />
+  </head>
+  <body class="spec-body">
+    <nav class="circle-nav" id="circleNav">
+      <button
+        type="button"
+        class="circle-nav-toggle"
+        aria-label="Site menu"
+      ></button>
+      <ul class="circle-nav-links">
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="page-2.html">Play</a></li>
+        <li><a href="index.html#about">About</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <h1>Sarah Yoo</h1>
+      <p class="tagline">Artist &amp; designer.</p>
+    </header>
+
+    <main class="spec-main">
+      <h2 class="spec-heading">Life is a Circus</h2>
+      <p class="spec-subheading">SPEC. Magazine &mdash; Design by Sarah Yoo</p>
+
+      <div class="book" id="book">
+        <button type="button" class="book-zone book-zone-prev" id="prevZone" aria-label="Previous page"></button>
+        <button type="button" class="book-zone book-zone-next" id="nextZone" aria-label="Next page"></button>
+
+        <div class="book-pages" id="bookPages">
+          <div class="book-page" style="z-index: 5">
+            <img src="assets/projects/spec-magazine/page-1.jpg" alt="Spread 1" />
+          </div>
+          <div class="book-page" style="z-index: 4">
+            <img src="assets/projects/spec-magazine/page-2.jpg" alt="Spread 2" />
+          </div>
+          <div class="book-page" style="z-index: 3">
+            <img src="assets/projects/spec-magazine/page-3.jpg" alt="Spread 3" />
+          </div>
+          <div class="book-page" style="z-index: 2">
+            <img src="assets/projects/spec-magazine/page-4.jpg" alt="Spread 4" />
+          </div>
+          <div class="book-page" style="z-index: 1">
+            <img src="assets/projects/spec-magazine/page-5.jpg" alt="Spread 5" />
+          </div>
+        </div>
+      </div>
+
+      <div class="book-controls">
+        <button type="button" class="book-arrow" id="prevBtn" aria-label="Previous page">&larr;</button>
+        <span class="book-counter" id="pageCounter">1 / 5</span>
+        <button type="button" class="book-arrow" id="nextBtn" aria-label="Next page">&rarr;</button>
+      </div>
+    </main>
+
+    <footer>
+      <p>Thank you for exploring.</p>
+    </footer>
+
+    <script src="spec-magazine.js"></script>
+  </body>
+</html>
