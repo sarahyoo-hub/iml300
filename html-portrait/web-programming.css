@@ -159,18 +159,32 @@
   top: 2%;
   width: 36vw;
   max-width: 480px;
-  height: 36vw;
-  max-height: 480px;
+  aspect-ratio: 3452 / 3756;
   z-index: 2;
-  opacity: 0.8;
+  opacity: 0.85;
   mix-blend-mode: multiply;
 }
 
 .cwp-bag-photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+  pointer-events: none;
+}
+
+.chip {
+  position: absolute;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.chip:active {
+  cursor: grabbing;
 }
 
 @media (max-width: 640px) {
@@ -183,7 +197,6 @@
     left: auto;
     top: auto;
     width: 70vw;
-    height: 70vw;
     margin: 16px auto 0;
   }
 

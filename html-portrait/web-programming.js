@@ -60,3 +60,40 @@ document.getElementById("pkNextZone").addEventListener("click", pkNext);
 document.getElementById("pkPrevZone").addEventListener("click", pkPrev);
 
 pkRender();
+
+function makeChipDraggable(chip) {
+  let dragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  chip.addEventListener("pointerdown", (event) => {
+    const parentRect = chip.parentElement.getBoundingClientRect();
+    const rect = chip.getBoundingClientRect();
+
+    // switch from % to px positioning on first interaction so dragging is smooth
+    chip.style.left = `${rect.left - parentRect.left}px`;
+    chip.style.top = `${rect.top - parentRect.top}px`;
+
+    dragging = true;
+    chip.setPointerCapture(event.pointerId);
+    chip.style.zIndex = 10;
+    offsetX = event.clientX - rect.left;
+    offsetY = event.clientY - rect.top;
+  });
+
+  chip.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    const parentRect = chip.parentElement.getBoundingClientRect();
+    const x = event.clientX - parentRect.left - offsetX;
+    const y = event.clientY - parentRect.top - offsetY;
+    chip.style.left = `${x}px`;
+    chip.style.top = `${y}px`;
+  });
+
+  chip.addEventListener("pointerup", (event) => {
+    dragging = false;
+    chip.releasePointerCapture(event.pointerId);
+  });
+}
+
+document.querySelectorAll(".cwp-illustration .chip").forEach(makeChipDraggable);
