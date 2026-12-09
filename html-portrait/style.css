@@ -1,128 +1,209 @@
 body {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 96px 24px 96px;
-  font-family: "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-family: "Roboto", Arial, sans-serif;
+  font-weight: 300;
   color: #111;
   background: #fff;
   line-height: 1.6;
 }
 
-.circle-nav {
+.ambient-bg {
   position: fixed;
-  top: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 100;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.circle-nav-toggle {
+.ambient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  background: #000;
+  opacity: 0.12;
+  animation: ambient-drift 42s ease-in-out infinite alternate;
+}
+
+.ambient-blob-1 {
+  width: 420px;
+  height: 380px;
+  top: -80px;
+  left: -60px;
+  animation-duration: 46s;
+}
+
+.ambient-blob-2 {
+  width: 320px;
+  height: 360px;
+  top: 30%;
+  left: 60%;
+  border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
+  animation-duration: 54s;
+  animation-delay: -8s;
+}
+
+.ambient-blob-3 {
+  width: 380px;
+  height: 300px;
+  bottom: 5%;
+  left: 20%;
+  border-radius: 55% 45% 40% 60% / 45% 55% 45% 55%;
+  animation-duration: 50s;
+  animation-delay: -20s;
+}
+
+.ambient-blob-4 {
+  width: 260px;
+  height: 260px;
+  bottom: -40px;
+  right: -40px;
+  animation-duration: 38s;
+  animation-delay: -14s;
+}
+
+@keyframes ambient-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, 30px) scale(1.08);
+  }
+  100% {
+    transform: translate(-30px, 50px) scale(0.95);
+  }
+}
+
+.hero {
   position: relative;
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 999px;
-  background: #111;
-  cursor: pointer;
-  padding: 0;
-  transition: width 0.35s ease;
-}
-
-.circle-nav-toggle::before,
-.circle-nav-toggle::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  background: #fff;
-  transition: opacity 0.15s ease;
-}
-
-.circle-nav-toggle::before {
-  width: 14px;
-  height: 2px;
-  transform: translate(-50%, -50%);
-}
-
-.circle-nav-toggle::after {
-  width: 2px;
-  height: 14px;
-  transform: translate(-50%, -50%);
-}
-
-.circle-nav:hover .circle-nav-toggle,
-.circle-nav:focus-within .circle-nav-toggle {
-  width: 220px;
-}
-
-.circle-nav:hover .circle-nav-toggle::before,
-.circle-nav:hover .circle-nav-toggle::after,
-.circle-nav:focus-within .circle-nav-toggle::before,
-.circle-nav:focus-within .circle-nav-toggle::after {
-  opacity: 0;
-}
-
-.circle-nav-links {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  min-height: 33vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  width: 220px;
-  height: 44px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.circle-nav:hover .circle-nav-links,
-.circle-nav:focus-within .circle-nav-links {
-  pointer-events: auto;
-  opacity: 1;
-  transition: opacity 0.2s ease 0.15s;
-}
-
-.circle-nav-links a {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #fff;
-  text-decoration: none;
-}
-
-.circle-nav-links a:hover {
-  color: #ccc;
-}
-
-header {
-  position: fixed;
-  top: 24px;
-  left: 24px;
-  z-index: 50;
+  text-align: center;
+  padding: 72px 24px 32px;
+  box-sizing: border-box;
 }
 
 h1 {
   margin: 0;
-  font-size: 20px;
+  font-size: 34px;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 
+.site-nav {
+  display: flex;
+  gap: 28px;
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.site-nav a {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #111;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav a:hover {
+  color: #666;
+}
+
 .tagline {
-  margin: 2px 0 0;
-  font-size: 13px;
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 700;
   color: #666;
 }
 
 .header-link {
   color: inherit;
   text-decoration: none;
+}
+
+.hero-bio {
+  margin: 18px 0 0;
+  font-size: 15px;
+  color: #444;
+  max-width: 480px;
+}
+
+.directory-bar {
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  padding: 24px 40px;
+  margin: 0 0 40px;
+}
+
+.directory-bar-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.directory-label {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.directory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 260px;
+}
+
+.directory-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  color: #111;
+  text-decoration: none;
+}
+
+.directory-list a:hover,
+.directory-list a:active {
+  color: #666;
+}
+
+.directory-time {
+  color: #999;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  padding: 0 40px 48px;
+  max-width: 1000px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .site-nav {
+    position: static;
+    transform: none;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .hero {
+    padding-top: 32px;
+  }
 }
 
 .about p {
@@ -137,6 +218,7 @@ h1 {
 .work h2 {
   margin: 0 0 20px;
   font-size: 14px;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #888;
@@ -171,6 +253,7 @@ h1 {
 .work-subheading {
   margin: 8px 0 20px;
   font-size: 14px;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #888;
@@ -232,7 +315,7 @@ h1 {
   background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
   color: #fff;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 
@@ -241,7 +324,10 @@ h1 {
 }
 
 footer {
-  margin-top: 64px;
+  padding: 0 40px 96px;
+  max-width: 1000px;
+  margin: -16px auto 0;
+  box-sizing: border-box;
   color: #999;
   font-size: 14px;
 }
@@ -253,6 +339,7 @@ footer {
 .play-heading {
   margin: 0 0 8px;
   font-size: 28px;
+  font-weight: 700;
   letter-spacing: 0.02em;
 }
 

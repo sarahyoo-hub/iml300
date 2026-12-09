@@ -4,26 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cube — Sarah Yoo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <nav class="circle-nav" id="circleNav">
-      <button
-        type="button"
-        class="circle-nav-toggle"
-        aria-label="Site menu"
-      ></button>
-      <ul class="circle-nav-links">
-        <li><a href="index.html#work">Work</a></li>
-        <li><a href="play.html">Play</a></li>
-        <li><a href="index.html#about">About</a></li>
-      </ul>
-    </nav>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-blob ambient-blob-1"></div>
+      <div class="ambient-blob ambient-blob-2"></div>
+      <div class="ambient-blob ambient-blob-3"></div>
+      <div class="ambient-blob ambient-blob-4"></div>
+    </div>
 
-    <header>
+    <div class="hero">
+      <nav class="site-nav">
+        <a href="index.html#work">Work</a>
+        <a href="play.html">Play</a>
+        <a href="index.html#about">About</a>
+      </nav>
       <h1><a class="header-link" href="index.html">Sarah Yoo</a></h1>
       <p class="tagline">Artist &amp; designer.</p>
-    </header>
+      <p class="hero-bio">
+        I am an artist and designer committed to making digital experiences that are
+        accessible. I love fine arts, like painting and drawing, and I try to carry
+        that same hand-made feeling into the things I build on the web.
+      </p>
+    </div>
 
     <main class="play-main">
       <h2 class="play-heading">Cube</h2>
