@@ -102,18 +102,6 @@
   overflow: visible;
 }
 
-.cwp-shadow {
-  position: absolute;
-  right: 50%;
-  bottom: 10%;
-  width: 40px;
-  height: 22%;
-  background: rgba(17, 17, 17, 0.2);
-  filter: blur(16px);
-  z-index: 0;
-  pointer-events: none;
-}
-
 .cwp-title {
   position: relative;
   z-index: 1;
@@ -178,42 +166,11 @@
   mix-blend-mode: multiply;
 }
 
-.cwp-bag {
-  position: absolute;
-  inset: 0;
+.cwp-bag-photo {
   width: 100%;
   height: 100%;
-  z-index: 1;
-}
-
-.cwp-bag-dropzone {
-  position: absolute;
-  left: 25%;
-  top: 30%;
-  width: 50%;
-  height: 55%;
-  z-index: 0;
-}
-
-.chip {
-  position: absolute;
-  width: 70px;
-  height: 35px;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  z-index: 2;
-  transition: transform 0.25s ease, opacity 0.25s ease;
-}
-
-.chip:active {
-  cursor: grabbing;
-}
-
-.chip.in-bag {
-  z-index: 0;
-  opacity: 0.55;
-  transform: scale(0.55);
+  object-fit: contain;
+  display: block;
 }
 
 @media (max-width: 640px) {
@@ -421,4 +378,111 @@
   color: #888;
   min-width: 48px;
   text-align: center;
+}
+
+.project-grid-live {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 640px) {
+  .project-grid-live {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.project-card-live {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #111;
+}
+
+.project-card-live iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.project-card-live .project-card-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 14px 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.project-card-open {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-card-open:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.thoughts-on-ai {
+  max-width: 680px;
+  margin-top: 48px;
+}
+
+.project-card:hover {
+  z-index: 5;
+  overflow: visible;
+}
+
+.project-card-description {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  max-height: none;
+  overflow: visible;
+  padding: 16px 14px 20px;
+  background: rgba(0, 0, 0, 0.92);
+  color: #eee;
+  font-size: 12px;
+  line-height: 1.65;
+  font-weight: 300;
+  transform: translateY(100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.project-card:hover .project-card-description {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+  transition: transform 0.35s ease, opacity 0.35s ease, visibility 0s linear 0s;
+}
+
+.cwp-byline {
+  position: relative;
+  z-index: 1;
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 300;
+  color: #777;
 }
